@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Connect Codex tasks, follow each agent’s progress and rerun individual steps with Quests for macOS.">
+  <title>Reusable workflows for Codex on macOS | Quests</title>
+  <link rel="icon" type="image/png" href="./assets/quests.png">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script defer src="./assets/demo.js"></script>
+</head>
+<body class="overview">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="./"><img width="32" height="32" src="./assets/quests.png" alt="">Quests</a>
+      <nav aria-label="Main"><a aria-current="page" href="./">Overview</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a><a href="./terms/">Terms</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="product">
+      <div class="wrap scene">
+        <div class="intro">
+          <p class="kicker">For Codex on macOS <span></span> Private beta</p>
+          <h1 id="product">Quests</h1>
+          <p class="tagline">Turn Codex prompts into<br> reusable workflows.</p>
+          <p class="summary">Set the order of tasks, run independent checks in parallel and retry a step without starting over.</p>
+          <div class="actions">
+            <button id="run" hidden type="button" class="primary">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2a1 1 0 0 1 1.5-.85l10 6a1 1 0 0 1 0 1.7l-10 6A1 1 0 0 1 3 14Z" fill="currentColor"/></svg>
+              <span>Run example</span>
+            </button>
+            <a class="watch" href="#demo">Watch demo
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v12m-5-5 5 5 5-5"/></svg>
+            </a>
+          </div>
+        </div>
+        <figure class="map" aria-label="Simulated image review with two parallel tasks">
+          <canvas id="terrain" aria-hidden="true"></canvas>
+          <div class="diagram">
+            <svg class="routes" viewBox="0 0 640 380" fill="none" aria-hidden="true">
+              <defs>
+                <path id="fork" d="M66 202 C151 202 185 72 295 72 M66 202 C160 202 192 284 338 284"/>
+                <path id="join" d="M295 72 C408 72 457 164 574 164 M338 284 C457 284 486 164 574 164"/>
+              </defs>
+              <use href="#fork" class="track"/><use href="#join" class="track"/>
+              <use href="#fork" class="route first"/><use href="#join" class="route last"/>
+            </svg>
+            <div class="node brief"><i></i><span>Read brief</span></div>
+            <div class="node anatomy"><i></i><span>Anatomy</span></div>
+            <div class="node style"><i></i><span>Style</span></div>
+            <div class="node verdict"><i></i><span>Verdict</span></div>
+          </div>
+          <figcaption><span>Image review</span><span id="status" role="status">Simulation</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap demo" id="demo" aria-labelledby="demo-title">
+      <div>
+        <p class="kicker">Recorded demo <span></span> 01:11</p>
+        <h2 id="demo-title">See a real run.</h2>
+        <p>Watch two Codex agents pass a value from one task to the next. Then restart the second task without repeating the first.</p>
+        <p class="note">This recording uses GPT-6.2 Sol and a local Quests worker in a test host. It shows the interface before the beta.18 redesign. The image review above is a browser simulation.</p>
+        <a class="textlink" href="./support/#example">Try Signal relay in the current beta <span aria-hidden="true">&#8594;</span></a>
+      </div>
+      <div class="film">
+        <video controls playsinline preload="none" poster="./assets/confirm.png" width="1280" height="1060" aria-label="Quests walkthrough with eight examples">
+          <source src="./assets/walkthrough.mp4" type="video/mp4">
+          <track label="English" kind="captions" src="./assets/walkthrough.vtt" srclang="en">
+          <a href="./assets/walkthrough.mp4">Open the recording</a>
+        </video>
+        <details><summary>Read the walkthrough</summary>
+          <ol>
+            <li>Preview Signal relay. Echo reads the signal. Confirm waits for Echo.</li>
+            <li>Save version 1 and open the library in another session.</li>
+            <li>Run with ORBIT. Echo returns ORBIT. Confirm adds -OK. Both attempts show GPT-6.2 Sol.</li>
+            <li>Restart at Confirm. Echo’s original output is reused.</li>
+            <li>Cancel a queued run before either agent starts.</li>
+            <li>Preview a circular dependency. Quests rejects it.</li>
+            <li>Check a brief referencing a file outside approved folders. Quests blocks it.</li>
+            <li>Preview without launching. One version and three runs remain.</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>Quests for macOS</span>
+      <nav aria-label="Footer"><a href="./support/">Support</a><a href="./privacy/">Privacy</a><a href="./terms/">Terms</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="How Quests handles prompts, files, run history, support requests and data deletion.">
+  <title>Privacy policy | Quests</title>
+  <link rel="icon" type="image/png" href="../assets/quests.png">
+  <link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body class="privacy">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="../"><img width="32" height="32" src="../assets/quests.png" alt="">Quests</a>
+      <nav aria-label="Main"><a href="../">Overview</a><a href="../support/">Support</a><a aria-current="page" href="../privacy/">Privacy</a><a href="../terms/">Terms</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <article class="article">
+      <p class="kicker">Quests <span></span> Private beta</p>
+      <h1>Privacy policy</h1>
+      <p class="byline">Published by <strong>ivan.torres</strong>. Effective <time datetime="2026-12-21">December 21, 2026</time>.</p>
+      <p class="lead">Quests keeps a workflow library on your Mac by default. When a task runs, it uses your signed-in Codex account. Instructions and file content can leave your computer.</p>
+      <nav aria-label="On this page"><a href="#device">Local data</a><a href="#codex">Codex</a><a href="#controls">Deletion</a><a href="#website">Website and support</a></nav>
+      <h2 id="device">What Quests stores</h2>
+      <p>Quests uses PostgreSQL to save workflow revisions, prompts, run inputs, file paths and fingerprints, task attempts, model names, results and errors. This history lets you reopen a workflow, inspect a failure or reuse earlier results. These records can include personal information you provide or that an agent finds in a file.</p>
+      <p>The local configuration includes the workspace, file permissions, Codex settings and database credentials. Keep it private. The default database runs in Docker on your Mac. If you use an external database, its operator and authorized users may have access to these records.</p>
+      <h2 id="codex">What reaches Codex</h2>
+      <p>When you use Quests in a chat, tool requests and responses can include workflow definitions and results. To run a task, Quests sends instructions, shared inputs and direct prerequisite outputs to Codex. An agent may read files within its permissions and include their contents in the information processed by OpenAI. Read-only mode limits writes. It still allows reads.</p>
+      <p>Quests checks file fingerprints locally. Choosing a file explicitly allows Quests to read it for validation. Related JSON briefs and their references must be in the workspace or in folders you have approved. Only share files and prompts you have permission to use.</p>
+      <p>OpenAI processes Codex data according to your account, workspace settings and applicable terms. See <a href="https://openai.com/policies/privacy-policy/">OpenAI’s privacy policy</a>. The default installation does not send a separate copy of your workflow library to the Quests maintainer.</p>
+      <h2 id="controls">Retention and deletion</h2>
+      <p>Quests keeps its saved workflows and run history until you remove them. There is no automatic 30-day purge. The date shown in the cleanup screen is a suggested cutoff.</p>
+      <ul>
+        <li><strong>Delete quest</strong> removes saved versions. Copies in run history remain.</li>
+        <li><strong>Clean up runs</strong> removes finished runs and their attempts before your chosen date. Saved versions remain.</li>
+        <li>Uninstalling normally preserves local data. The optional <code>uninstall -delete-data</code> command permanently deletes the managed database and configuration for all workspaces in that profile. It does not delete an external database.</li>
+      </ul>
+      <p>Deleting Quests records does not remove files, exports, backups or data already sent to Codex. Use your account or organization controls for those records.</p>
+      <h2 id="website">Website and support</h2>
+      <p>The sample animation runs in your browser without calling Codex. This site uses no advertising or analytics scripts. GitHub Pages <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">records visitors’ IP addresses</a> for security.</p>
+      <p>GitHub Issues displays the author’s GitHub profile and the report publicly. The maintainer uses reports to troubleshoot problems. Closing an issue leaves its contents visible. Reports remain until removed on GitHub. GitHub manages its own logs and account data under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+      <p>For privacy questions, see <a href="../support/#contact">support</a>. Do not post personal records or sensitive details in an issue.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>Quests for macOS</span>
+      <nav aria-label="Footer"><a href="../support/">Support</a><a aria-current="page" href="../privacy/">Privacy</a><a href="../terms/">Terms</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

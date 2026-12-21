@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Set up Quests, check your local queue and troubleshoot runs.">
+  <title>Support | Quests</title>
+  <link rel="icon" type="image/png" href="../assets/quests.png">
+  <link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body class="support">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="../"><img width="32" height="32" src="../assets/quests.png" alt="">Quests</a>
+      <nav aria-label="Main"><a href="../">Overview</a><a aria-current="page" href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <article class="article">
+      <p class="kicker">Quests <span></span> macOS</p>
+      <h1>Support</h1>
+      <p class="lead">Start with <strong>Quests &gt; Diagnostics</strong>. It checks the workspace, Docker, your Codex sign-in, PostgreSQL and the background worker without launching any agents.</p>
+      <nav aria-label="On this page"><a href="#setup">Setup</a><a href="#example">First quest</a><a href="#trouble">Troubleshooting</a><a href="#contact">Contact</a></nav>
+      <h2 id="setup">Set up the private beta</h2>
+      <ol>
+        <li>Start Docker Desktop. Sign in to Codex on your Mac and run <code>codex login</code> in Terminal.</li>
+        <li>Follow the instructions included with your beta package. Choose a dedicated workspace. For updates, keep the same workspace to see your existing library.</li>
+        <li>Quit and reopen Codex, then select <strong>Quests</strong> in the sidebar. Check that all five items in <strong>Diagnostics</strong> say OK.</li>
+      </ol>
+      <h2 id="example">Preview your first quest</h2>
+      <p>Open a new local Codex chat, select Quests and paste this prompt.</p>
+      <blockquote>Preview a quest called Signal relay with one text input named signal. The first task, Echo, returns the input exactly. The second task, Confirm, waits for Echo and appends -OK to its output. Show the preview without saving or running it.</blockquote>
+      <p>Enter <code>ORBIT</code> for <strong>signal</strong> and select <strong>Confirm</strong>. Check that it depends on Echo. Switch between <strong>Graph</strong> and <strong>List</strong> to inspect the same task in either view.</p>
+      <figure class="example">
+        <picture>
+          <source media="(max-width: 560px)" srcset="../assets/signal-list.png" width="440" height="802">
+          <img src="../assets/signal-graph.png" width="1070" height="704" loading="lazy" alt="Signal relay in Quests. Confirm depends on Echo and accepts the input ORBIT.">
+        </picture>
+        <figcaption>Quests beta.18 <a href="../assets/signal-graph.png">Graph view</a><a href="../assets/signal-list.png">List view</a></figcaption>
+      </figure>
+      <p>To reuse the workflow, select <strong>Save quest</strong> in the preview. Review both prompts before choosing <strong>Run quest</strong>. Running tasks uses your Codex account. Expect <code>ORBIT</code> from Echo and <code>ORBIT-OK</code> from Confirm.</p>
+      <h2 id="trouble">Troubleshooting</h2>
+      <details open><summary>My library looks empty</summary>
+        <p>Check the workspace in Diagnostics and refresh the library. Saved quests belong to a specific workspace. If the database check fails, start Docker Desktop and follow the instructions in Diagnostics.</p>
+      </details>
+      <details><summary>A run stays queued</summary>
+        <p>Check the worker status and version. A worker can only pick up runs that match its workspace and execution settings. Restore the settings used when the run was queued. Check the queue before submitting again.</p>
+      </details>
+      <details><summary>Why is there no Next button?</summary>
+        <p>Queue and Recent runs each show up to 20 runs per page. A section shows its own page controls when it has more than 20 entries. On the last page, Next is disabled. Saved quests appear in a single list.</p>
+      </details>
+      <details><summary>How do I stop a run?</summary>
+        <p>Open the run and select <strong>Cancel run</strong>. Closing Codex leaves the worker running. Cancellation keeps completed results and does not undo changes to files.</p>
+      </details>
+      <details><summary>How do I remove my data?</summary>
+        <p>Use <strong>Delete quest</strong> for saved revisions and <strong>Clean up runs</strong> for finished runs and their attempts. See <a href="../privacy/#controls">retention and deletion</a> before uninstalling.</p>
+      </details>
+      <h2 id="contact">Contact and bug reports</h2>
+      <p>For a bug report, include your macOS and Quests versions, the steps to reproduce the problem and what you expected. Use a made-up input that reproduces the problem.</p>
+      <p><strong>GitHub Issues is public.</strong> Leave out personal information, secrets, prompts, file paths, screenshots with private content and raw logs. Do not report sensitive vulnerabilities in public.</p>
+      <p>For general support, bug reports or privacy questions, <a href="https://github.com/infocusmodereal/quests/issues">contact ivan.torres through GitHub Issues</a>. If a question involves personal information, ask for a private follow-up without sharing the details.</p>
+      <p>To report a security vulnerability, <a href="https://github.com/infocusmodereal/quests/security/advisories/new">send a private report on GitHub</a>. Sign in to GitHub to use this form.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>Quests for macOS</span>
+      <nav aria-label="Footer"><a aria-current="page" href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

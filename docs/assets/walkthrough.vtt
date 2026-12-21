@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00.000 --> 00:02.400
+Preview the dependency between Echo and Confirm.
+
+00:02.400 --> 00:08.000
+Save version 1 and find it in another session.
+
+00:08.000 --> 00:12.000
+Enter ORBIT and start the workflow.
+
+00:12.000 --> 00:31.800
+Echo runs first. Confirm waits for its output.
+
+00:31.800 --> 00:35.500
+Echo returns ORBIT using GPT-6.2 Sol.
+
+00:35.500 --> 00:39.500
+Confirm returns ORBIT-OK with the same model.
+
+00:39.500 --> 00:52.500
+Restart at Confirm. The new run reuses Echo.
+
+00:52.500 --> 00:57.200
+Cancel the queued run before work starts.
+
+00:57.200 --> 01:00.600
+The preview rejects a circular dependency.
+
+01:00.600 --> 01:05.500
+A file outside the approved folders is blocked.
+
+01:05.500 --> 01:11.000
+Preview again. No new version or run appears.
